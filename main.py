@@ -25,6 +25,10 @@ Day 7 \u2014 Full reset (end of day): 1 min eyes (Day 1), 1 min neck (Day 2), 1 
 
 
 def main():
+    # The gate accepts 1-1000 UTF-8 characters, not whitespace-only.
+    # Fail loudly instead of writing an entry the gate would refuse.
+    if not 1 <= len(PLAN) <= 1000 or not PLAN.strip():
+        raise SystemExit(f"plan is {len(PLAN)} chars; gate needs 1-1000")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(PLAN + "\n")
